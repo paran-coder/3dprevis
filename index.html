@@ -112,15 +112,6 @@ section{padding:80px 0}
 .pair .mono{display:block;margin-top:8px}
 .sub{margin-top:80px}
 
-/* repo */
-.repo{border-top:1px solid var(--line)}
-.repo div{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.repo code{font-family:var(--mono);font-size:13px;color:var(--txt)}
-.repo p{color:var(--txt2)}
-.code{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:48px 0 16px;overflow:auto;font:13px/24px var(--mono);color:var(--txt2)}
-.note{color:var(--txt2);font-size:14px;max-width:44rem}
-.note a{color:var(--txt);text-underline-offset:3px;text-decoration-color:var(--mute)}
-.note a:hover{text-decoration-color:var(--acc)}
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:13px;line-height:20px}
 
 /* modal */
@@ -153,7 +144,6 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-si
   .idea{gap:24px}
   .steps li{grid-template-columns:40px 1fr;gap:8px 16px}
   .steps p{grid-column:2}
-  .repo div{grid-template-columns:1fr;gap:4px}
   .tools input{margin-left:0;width:100%}
   nav .hide{display:none}
   .pairs{grid-template-columns:1fr}
@@ -161,7 +151,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-si
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Pill Pipeline</b><a class="hide" href="#idea">핵심 아이디어</a><a class="hide" href="#how">작동 방식</a><a href="#gallery">갤러리</a><a class="hide" href="#repo">저장소</a></div></nav>
+<nav><div class="wrap"><b>Pill Pipeline</b><a class="hide" href="#idea">핵심 아이디어</a><a class="hide" href="#how">작동 방식</a><a href="#gallery">갤러리</a></div></nav>
 
 <header class="hero"><div class="wrap">
   <h1>AI 영상의 카메라를<br>코드로 직접 연출하세요</h1>
@@ -190,22 +180,6 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-si
   <div class="tools" id="chips"><input id="q" placeholder="검색 (orbit, 추격, 공개)" aria-label="템플릿 검색"></div>
   <div class="count mono"><span id="count"></span></div>
   <div class="grid" id="grid"></div>
-</div></section>
-
-<section id="repo" style="padding-top:0"><div class="wrap">
-  <div class="sechead"><h2>저장소 구성</h2></div>
-  <div class="repo">
-    <div><code>engine/cinematic/</code><p>three.js + Remotion 렌더러, 스탠드인, 리그, 점검 도구. CC0 리그 포함</p></div>
-    <div><code>templates/&lt;ID&gt;/</code><p>템플릿 폴더 137개: template.ts, pill.mp4, 프롬프트, sent.json, README</p></div>
-    <div><code>docs/</code><p>방법론, why 문서, 규칙, 실패와 해결, 프롬프트 해부, Seedance·Tein 노트, 비용</p></div>
-    <div><code>tools/seedance/</code><p>스케치 시트 생성기, 프롬프트 빌더와 게이트, 영상 점검 도구</p></div>
-    <div><code>answers/</code><p>방법론에 대한 137개 질문과 근거 기반 답변</p></div>
-    <div><code>environments/</code><p>24개 장소 레퍼런스와 무드</p></div>
-  </div>
-  <pre class="code">cd engine/cinematic &amp;&amp; npm install
-tools/render-pill.sh CAM06-Orbit   # 7초, 24fps, 21:9 필 클립 생성</pre>
-  <p class="note">Node 22.12 이상과 ffmpeg가 필요합니다. Seedance 2.5는 Tein(tein.ai) 계정과 API 키로 호출하며 저장소에는 키를 저장하지 않습니다. 설정은 docs/tein-endpoint.md, 방법론은 docs/idea.md를 참고하세요.</p>
-  <div class="btns"><a class="btn p" href="#gallery">갤러리로 돌아가기</a></div>
 </div></section>
 
 <footer><div class="wrap">원본: Sirio Berati / TEIN AI. 이 페이지의 코드, 프롬프트, 3D 필 클립은 원본 저장소의 MIT 라이선스 대상입니다. 이 페이지는 원본 저장소의 데이터를 이용한 비공식 미리보기이며, Seedance 결과 영상은 포함하지 않습니다. 유명 샷 카드에 나오는 영화 이름은 어떤 샷을 흉내 냈는지 밝히기 위한 것으로, 각 소유자의 상표입니다.</div></footer>
