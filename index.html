@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 필름메이킹 카메라 컨트롤 · Seedance 2.5 필 파이프라인 미리보기</title>
+<meta name="description" content="3D 카메라를 코드로 짜서 Seedance 2.5 영상의 카메라 무빙을 직접 연출하는 방법. 137개 카메라 템플릿의 3D 필 클립 미리보기.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Pill Pipeline">
+<meta property="og:title" content="AI 영상의 카메라를 코드로 직접 연출하세요">
+<meta property="og:description" content="카메라 템플릿 137개의 3D 필 클립을 미리 보고, 카메라 수치와 프롬프트를 확인하세요.">
+<meta property="og:url" content="https://YOUR-VERCEL-URL/">
+<meta property="og:image" content="https://YOUR-VERCEL-URL/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI 영상의 카메라를 코드로 직접 연출하세요. 3D 필 클립 미리보기 세 장면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 영상의 카메라를 코드로 직접 연출하세요">
+<meta name="twitter:description" content="카메라 템플릿 137개의 3D 필 클립을 미리 보고, 카메라 수치와 프롬프트를 확인하세요.">
+<meta name="twitter:image" content="https://YOUR-VERCEL-URL/og-image.png">
+<style>
+:root{
+  --bg:#141415;--deep:#0f0f10;--card:#19191b;--raised:#232325;
+  --line:rgba(237,237,237,.08);--seam:#222224;
+  --txt:#ededed;--txt2:#a1a1a6;--mute:#85858b;
+  --acc:#e5533a;--ink:#14110f;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:400 15px/24px var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--deep);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:56px}
+nav b{font-weight:600;font-size:16px;line-height:1}
+nav a{text-decoration:none;color:var(--txt2);transition:color 160ms var(--ease)}
+nav a:hover{color:var(--txt)}
+nav .sp{flex:1}
+
+/* type */
+h1{font-size:clamp(40px,6vw,64px);line-height:1.06;letter-spacing:-.03em;font-weight:500}
+h2{font-size:32px;line-height:36px;letter-spacing:-.02em;font-weight:500}
+.lead{color:var(--txt2);font-size:18px;line-height:28px;max-width:36rem}
+section{padding:80px 0}
+.sechead{margin-bottom:32px;display:grid;gap:12px}
+
+/* buttons */
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;background:var(--raised);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:background-color 160ms var(--ease),border-color 160ms var(--ease)}
+.btn:hover{border-color:rgba(237,237,237,.2)}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.btn.p:hover{background:#ee6148}
+.btn.s{height:32px;padding:0 12px;font-size:13px}
+
+/* hero */
+.hero{padding:96px 0 64px}
+.hero .lead{margin-top:24px}
+.stages{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--seam);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:64px}
+.stage{background:var(--card)}
+.stage video{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;background:#000}
+.stage div{padding:16px 20px 20px;display:grid;gap:4px}
+.stage b{font-weight:500;font-size:15px}
+.stage span{color:var(--txt2);font-size:13px;line-height:20px}
+.stage .mono{color:var(--mute);font-size:12px;line-height:16px}
+.facts{margin-top:24px}
+
+/* idea */
+.idea{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start}
+.idea p{font-size:22px;line-height:32px;color:var(--txt2);letter-spacing:-.01em}
+.idea p b{font-weight:400;color:var(--txt)}
+
+/* steps */
+.steps{list-style:none;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:64px 1fr 1.6fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.steps h3{font-size:18px;line-height:24px;font-weight:500}
+.steps p{color:var(--txt2)}
+
+/* gallery */
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:56px;z-index:10;background:var(--bg);padding:12px 0;margin-bottom:16px}
+.chip{height:32px;padding:0 12px;border:1px solid transparent;background:none;color:var(--txt2);border-radius:8px;font:inherit;font-size:13px;cursor:pointer;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.chip:hover{color:var(--txt)}
+.chip.on{background:var(--raised);border-color:var(--line);color:var(--txt);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.tools input{margin-left:auto;height:32px;background:var(--card);border:1px solid var(--line);color:var(--txt);padding:0 12px;border-radius:8px;width:240px;font:inherit;font-size:13px}
+.tools input::placeholder{color:var(--mute)}
+.count{margin-bottom:16px;display:flex;gap:16px;align-items:center}
+.dotk{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color 160ms var(--ease),background-color 160ms var(--ease)}
+.card:hover{border-color:rgba(237,237,237,.2);background:var(--raised)}
+.card .m{position:relative;aspect-ratio:21/9;background:#000}
+.card .m img,.card .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .dotk{position:absolute;right:12px;top:12px;margin:0;box-shadow:0 0 0 3px rgba(0,0,0,.5)}
+.card .t{padding:12px 16px 16px;display:grid;gap:4px}
+.card h4{font-size:15px;line-height:20px;font-weight:500}
+.card p{font-size:13px;line-height:20px;color:var(--txt2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* sketch */
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.pair h4{font-size:15px;line-height:20px;font-weight:500;margin:4px 4px 12px}
+.pair .r{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair img,.pair video{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:4px;background:#000;display:block}
+.pair .mono{display:block;margin-top:8px}
+.sub{margin-top:80px}
+
+/* repo */
+.repo{border-top:1px solid var(--line)}
+.repo div{display:grid;grid-template-columns:280px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.repo code{font-family:var(--mono);font-size:13px;color:var(--txt)}
+.repo p{color:var(--txt2)}
+.code{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:48px 0 16px;overflow:auto;font:13px/24px var(--mono);color:var(--txt2)}
+.note{color:var(--txt2);font-size:14px;max-width:44rem}
+.note a{color:var(--txt);text-underline-offset:3px;text-decoration-color:var(--mute)}
+.note a:hover{text-decoration-color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:13px;line-height:20px}
+
+/* modal */
+#md{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;display:none;overflow:auto;padding:32px 16px}
+#md.on{display:block;animation:fade 200ms var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.box{max-width:1080px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative}
+.x{position:absolute;right:16px;top:16px;width:32px;height:32px;background:none;border:0;color:var(--mute);font-size:24px;cursor:pointer;line-height:1;border-radius:8px;transition:color 160ms var(--ease),background-color 160ms var(--ease)}
+.x:hover{color:var(--txt);background:var(--raised)}
+.box h3{font-size:28px;line-height:32px;letter-spacing:-.02em;font-weight:500;padding-right:40px;margin-top:8px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.vs figure video{width:100%;border-radius:4px;background:#000;display:block}
+.vs figcaption{margin-top:8px}
+.vs.one{grid-template-columns:1fr}
+.nt{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.nt div{padding:16px 24px 16px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:20px;color:var(--txt2)}
+.nt .mono{display:block;margin-bottom:4px}
+.nt .en{display:block;margin-top:8px;color:var(--mute);font-size:13px;line-height:20px}
+.pr{margin-top:32px}
+.pr header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pr header b{font-weight:500}
+.pr pre{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:16px;white-space:pre-wrap;font:12px/20px var(--mono);color:var(--txt2);max-height:320px;overflow:auto}
+.mlinks{margin-top:24px}
+
+@media(max-width:820px){
+  .wrap{padding:0 20px}
+  .hero{padding:48px 0 48px}
+  section{padding:64px 0}
+  .stages,.idea,.nt{grid-template-columns:1fr}
+  .idea{gap:24px}
+  .steps li{grid-template-columns:40px 1fr;gap:8px 16px}
+  .steps p{grid-column:2}
+  .repo div{grid-template-columns:1fr;gap:4px}
+  .tools input{margin-left:0;width:100%}
+  nav .hide{display:none}
+  .pairs{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Pill Pipeline</b><a class="hide" href="#idea">핵심 아이디어</a><a class="hide" href="#how">작동 방식</a><a href="#gallery">갤러리</a><a class="hide" href="#repo">저장소</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>AI 영상의 카메라를<br>코드로 직접 연출하세요</h1>
+  <p class="lead">Seedance 2.5로 만드는 AI 필름에서 카메라 무빙, 속도, 프레이밍, 컷을 모델의 추측이 아니라 three.js로 짠 3D 카메라가 정합니다. 돌리, 크레인, 오빗, 휩팬, FPV, 원테이크까지 카메라 템플릿 137개.</p>
+  <div class="btns"><a class="btn p" href="#gallery">갤러리 보기</a></div>
+  <div class="stages" id="heroStages"></div>
+  <p class="mono facts">템플릿 137 · 3D 필 클립 137 · 방법론 Q&amp;A 137</p>
+</div></header>
+
+<section id="idea" style="padding-top:32px"><div class="wrap idea">
+  <h2>카메라는 주고,<br>몸은 주지 않는다</h2>
+  <p><b>레퍼런스 영상은 카메라가 어디로 가는지와 몸이 어떻게 움직이는지, 두 가지를 담고 모델은 둘 다 따라 합니다.</b> 그래서 따라갈 카메라는 주고 복사할 사람은 주지 않습니다. 3D 클립 속 모든 사람과 제품은 줄무늬 캡슐, 필(pill)입니다. 필은 장소, 크기, 방향, 타이밍만 알려 주고 복사할 몸이 없으며, 실제로 무엇인지는 프롬프트가 말해 줍니다.</p>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><h2>세 단계 파이프라인</h2></div>
+  <ol class="steps">
+    <li><span class="mono">01</span><h3>무빙을 코드로 만든다</h3><p>회색 3D 세트와 카메라 경로를 three.js로 작성합니다(Blender 없음). 템플릿 하나가 작은 파일 하나입니다.</p></li>
+    <li><span class="mono">02</span><h3>사람을 필로 바꾼다</h3><p>각 인물을 키만큼 큰 줄무늬 캡슐로 바꾸고, 바라보는 방향에 흰 점을 찍습니다. 복사할 몸이 없습니다.</p></li>
+    <li><span class="mono">03</span><h3>모델이 샷을 만든다</h3><p>필 클립, 내 사진, 프롬프트를 Seedance 2.5에 보내면 같은 카메라 무빙의 실제 영상이 나옵니다.</p></li>
+  </ol>
+</div></section>
+
+<section id="gallery" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><h2>템플릿 갤러리</h2><p class="lead">카드에 마우스를 올리면 3D 필 클립이 재생되고, 클릭하면 크게 보면서 카메라 수치와 프롬프트를 확인하고 복사할 수 있습니다.</p></div>
+  <div class="tools" id="chips"><input id="q" placeholder="검색 (orbit, 추격, 공개)" aria-label="템플릿 검색"></div>
+  <div class="count mono"><span id="count"></span></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="repo" style="padding-top:0"><div class="wrap">
+  <div class="sechead"><h2>저장소 구성</h2></div>
+  <div class="repo">
+    <div><code>engine/cinematic/</code><p>three.js + Remotion 렌더러, 스탠드인, 리그, 점검 도구. CC0 리그 포함</p></div>
+    <div><code>templates/&lt;ID&gt;/</code><p>템플릿 폴더 137개: template.ts, pill.mp4, 프롬프트, sent.json, README</p></div>
+    <div><code>docs/</code><p>방법론, why 문서, 규칙, 실패와 해결, 프롬프트 해부, Seedance·Tein 노트, 비용</p></div>
+    <div><code>tools/seedance/</code><p>스케치 시트 생성기, 프롬프트 빌더와 게이트, 영상 점검 도구</p></div>
+    <div><code>answers/</code><p>방법론에 대한 137개 질문과 근거 기반 답변</p></div>
+    <div><code>environments/</code><p>24개 장소 레퍼런스와 무드</p></div>
+  </div>
+  <pre class="code">cd engine/cinematic &amp;&amp; npm install
+tools/render-pill.sh CAM06-Orbit   # 7초, 24fps, 21:9 필 클립 생성</pre>
+  <p class="note">Node 22.12 이상과 ffmpeg가 필요합니다. Seedance 2.5는 Tein(tein.ai) 계정과 API 키로 호출하며 저장소에는 키를 저장하지 않습니다. 설정은 docs/tein-endpoint.md, 방법론은 docs/idea.md를 참고하세요.</p>
+  <div class="btns"><a class="btn p" href="#gallery">갤러리로 돌아가기</a></div>
+</div></section>
+
+<footer><div class="wrap">원본: Sirio Berati / TEIN AI. 이 페이지의 코드, 프롬프트, 3D 필 클립은 원본 저장소의 MIT 라이선스 대상입니다. 이 페이지는 원본 저장소의 데이터를 이용한 비공식 미리보기이며, Seedance 결과 영상은 포함하지 않습니다. 유명 샷 카드에 나오는 영화 이름은 어떤 샷을 흉내 냈는지 밝히기 위한 것으로, 각 소유자의 상표입니다.</div></footer>
+
+<div id="md"><div class="box"><button class="x" aria-label="닫기">×</button><div id="mb"></div></div></div>
+
+<script src="data.js"></script>
+<script>
+const G=window.GALLERY,$=s=>document.querySelector(s);
+const FAM={CAM:'사람 카메라 무빙',OBJ:'사물 카메라 무빙',ACT:'액션',ONE:'원테이크',SC:'씬',FAM:'유명 샷',PRD:'제품 샷',SHOW:'쇼케이스',ANG:'앵글',STORY:'스토리'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tc=s=>{const n=Math.round(parseFloat(s)||0);return '00:'+String(n).padStart(2,'0')+' · 24fps'};
+// hero
+const T=[['3D 씬','코드로 만든 회색 3D 세트와 카메라 무빙'],['사람이 필로','줄무늬 캡슐이 위치, 키, 방향, 타이밍만 전달']];
+$('#heroStages').innerHTML=G.hero.map((l,i)=>`<div class="stage"><video src="${l.video}" muted loop playsinline autoplay preload="metadata"></video><div><span class="mono">0${i+1}</span><b>${T[i][0]}</b><span>${T[i][1]}</span></div></div>`).join('');
+// chips
+let fam='ALL',q='';
+const fams=['ALL',...Object.keys(FAM).filter(k=>G.cards.some(c=>c.family===k))];
+const chips=$('#chips'),inp=$('#q');
+fams.forEach(k=>{const b=document.createElement('button');b.className='chip'+(k==='ALL'?' on':'');b.textContent=k==='ALL'?`전체 ${G.cards.length}`:`${FAM[k]} ${G.cards.filter(c=>c.family===k).length}`;b.onclick=()=>{fam=k;[...chips.querySelectorAll('.chip')].forEach(x=>x.classList.toggle('on',x===b));render()};chips.insertBefore(b,inp)});
+inp.oninput=()=>{q=inp.value.toLowerCase();render()};
+function render(){
+  const list=G.cards.filter(c=>(fam==='ALL'||c.family===fam)&&(!q||(c.id+' '+c.name+' '+c.says+' '+c.use+' '+c.ko.says+' '+c.ko.use).toLowerCase().includes(q)));
+  $('#count').textContent=`${list.length}개 표시 중`;
+  $('#grid').innerHTML=list.map(c=>`<div class="card" data-id="${c.id}"><div class="m"><img loading="lazy" src="${c.poster}" alt=""></div><div class="t"><h4>${esc(c.name)}</h4><span class="mono">${esc(c.short)} · ${tc(c.seconds)}</span><p>${esc(c.ko.says)}</p></div></div>`).join('')||'<p class="lead">결과가 없습니다</p>';
+}
+render();
+// hover preview
+$('#grid').addEventListener('mouseover',e=>{const m=e.target.closest('.card .m');if(!m||m.querySelector('video'))return;const c=G.cards.find(x=>x.id===m.parentNode.dataset.id);const v=document.createElement('video');v.src=c.pill;v.muted=v.loop=v.playsInline=true;v.autoplay=true;m.insertBefore(v,m.firstChild.nextSibling);v.play().catch(()=>{})});
+$('#grid').addEventListener('mouseout',e=>{const m=e.target.closest('.card .m');if(!m||m.contains(e.relatedTarget))return;const v=m.querySelector('video');if(v)v.remove()});
+// modal
+const md=$('#md'),mb=$('#mb');
+function open(id){const c=G.cards.find(x=>x.id===id);
+  mb.innerHTML=`<span class="mono">${esc(c.id)} · ${esc(FAM[c.family]||c.familyName)} · ${tc(c.seconds)}</span><h3>${esc(c.name)}</h3>
+  <div class="vs one"><figure><video src="${c.pill}" poster="${c.poster}" controls loop muted playsinline autoplay></video><figcaption class="mono">3D 필 클립 (레퍼런스 영상)</figcaption></figure></div>
+  <div class="nt"><div><span class="mono">의미</span>${esc(c.ko.says)}<span class="en">${esc(c.says)}</span></div><div><span class="mono">용도</span>${esc(c.ko.use)}<span class="en">${esc(c.use)}</span></div><div><span class="mono">카메라 수치</span>${esc(c.numbers)}</div><div><span class="mono">피할 것</span>${esc(c.ko.avoid)}<span class="en">${esc(c.avoid)}</span></div></div>
+  ${c.prompt?`<div class="pr"><header><b>프롬프트 (Seedance 2.5 전송본)</b><button class="btn s" id="cp">복사</button></header><pre id="pp"></pre></div>`:''}`;
+  if(c.prompt){$('#pp').textContent=c.prompt;
+  $('#cp').onclick=e=>{navigator.clipboard.writeText(c.prompt||'').then(()=>{e.target.textContent='복사됨';setTimeout(()=>e.target.textContent='복사',1500)})};}
+  md.classList.add('on');md.scrollTop=0;document.body.style.overflow='hidden';history.replaceState(null,'','#'+id);
+}
+function close(){md.classList.remove('on');mb.innerHTML='';document.body.style.overflow='';history.replaceState(null,'','#gallery')}
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+md.addEventListener('click',e=>{if(e.target===md||e.target.classList.contains('x'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+if(G.cards.some(c=>'#'+c.id===location.hash))open(location.hash.slice(1));
+</script>
+</body>
+</html>
